@@ -1,0 +1,27 @@
+# Verified on 2026-12-02, Windows 11 26H2, Python 3.13.5.
+# `pip install -r requirements.txt` resolves; the test suite passes.
+#
+# PySide6 is pinned, not ranged. 6.12.1 installs but fails to import here with
+#   ImportError: DLL load failed while importing QtCore (missing procedure)
+# while 6.8.3 imports cleanly. Re-test before widening this pin.
+PySide6==6.8.3
+shiboken6==6.8.3
+
+# numpy must be >= 2.1 on Python 3.13 -- numpy 1.26 has no cp313 wheel and the
+# install fails with a long C-compilation error.
+numpy>=2.1,<2.6
+scipy>=1.14,<1.19
+trimesh>=5.2,<6
+pymeshlab>=2025.7
+pyvista>=0.44
+pyvistaqt>=0.11
+pillow>=10.0
+
+# Only needed by trimesh when a cap is requested (split). Not optional:
+# pip installs cleanly without them, and the split page then fails at runtime.
+shapely>=2.0
+mapbox-earcut>=2.0
+networkx>=3.0
+
+# Tests only.
+pytest>=8.0

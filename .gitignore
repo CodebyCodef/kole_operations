@@ -1,0 +1,17 @@
+# Environment and build artefacts.
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Zero-byte temp files third-party libs drop into the cwd during test runs.
+/tmp????????
+build/
+dist/
+*.egg-info/
+
+# Output the app writes into the case folder -- never commit patient data.
+*.stl
+*.ply
+*.obj
+!app/assets/*.stl
